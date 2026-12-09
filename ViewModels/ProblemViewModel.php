@@ -1,14 +1,19 @@
 <?php
 
+/**
+ * ViewModel untuk menjembatani ProblemModel dengan template View problem.
+ */
 class ProblemViewModel
 {
     public function __construct(private ProblemModel $model) {}
 
+    /** Mengambil data problems dan merender daftar ke dalam template HTML. */
     public function renderList(string $viewPath): string
     {
         $problems = $this->model->getAll();
         $rowsHtml = '';
 
+        // Bangun baris tabel dengan data yang sudah di-escape
         foreach ($problems as $item) {
             $id = (int) $item['id'];
             $title = $this->escape((string) $item['title']);
@@ -34,6 +39,7 @@ class ProblemViewModel
         ]);
     }
 
+    /** Menyiapkan state form tambah/edit problem beserta opsi difficulty. */
     public function renderForm(string $viewPath, ?int $id = null): string
     {
         $problem = $id !== null ? $this->model->getById($id) : null;
@@ -41,6 +47,7 @@ class ProblemViewModel
 
         $selectedDifficulty = $isEdit ? (string) $problem['difficulty'] : '';
         $difficulties = ['Easy', 'Medium', 'Hard'];
+        // Pertahankan nilai difficulty lama jika ada nilai di luar daftar standar
         if ($selectedDifficulty !== '' && !in_array($selectedDifficulty, $difficulties, true)) {
             $difficulties[] = $selectedDifficulty;
         }
@@ -68,21 +75,25 @@ class ProblemViewModel
         ]);
     }
 
+    /** Meneruskan perintah tambah problem ke Model. */
     public function addProblem(string $title, string $difficulty, int $score): bool
     {
         return $this->model->create($title, $difficulty, $score);
     }
 
+    /** Meneruskan perintah ubah problem ke Model. */
     public function updateProblem(int $id, string $title, string $difficulty, int $score): bool
     {
         return $this->model->update($id, $title, $difficulty, $score);
     }
 
+    /** Meneruskan perintah hapus problem ke Model. */
     public function deleteProblem(int $id): bool
     {
         return $this->model->delete($id);
     }
 
+    /** Mengisi placeholder view lalu menyisipkannya ke dalam layout utama. */
     private function renderView(string $viewPath, string $pageTitle, array $bindings): string
     {
         $content = str_replace(array_keys($bindings), array_values($bindings), (string) file_get_contents($viewPath));
@@ -95,6 +106,7 @@ class ProblemViewModel
         );
     }
 
+    /** Mengamankan karakter khusus HTML untuk mencegah serangan XSS. */
     private function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

@@ -1,5 +1,6 @@
 <?php
 
+// Memuat konfigurasi database serta seluruh Model dan ViewModel
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/Models/UserModel.php';
 require_once __DIR__ . '/Models/ProblemModel.php';
@@ -10,9 +11,11 @@ require_once __DIR__ . '/ViewModels/ProblemViewModel.php';
 require_once __DIR__ . '/ViewModels/SubmissionViewModel.php';
 require_once __DIR__ . '/ViewModels/TestcaseViewModel.php';
 
+// Menentukan entity dan action aktif dari parameter URL (default: user -> list)
 $entity = $_GET['entity'] ?? 'user';
 $action = $_GET['action'] ?? 'list';
 
+// Routing request ke ViewModel yang sesuai berdasarkan entity
 if ($entity === 'user') {
     $model = new UserModel($pdo);
     $vm = new UserViewModel($model);
@@ -29,6 +32,7 @@ if ($entity === 'user') {
             echo $vm->renderForm(__DIR__ . '/Views/user_form.html', $id);
             break;
         case 'save':
+            // Ambil input form lalu redirect agar refresh tidak mengirim ulang POST
             $username = trim((string) ($_POST['username'] ?? ''));
             $rating = (int) ($_POST['rating'] ?? 0);
             $problemScore = (int) ($_POST['problem_score'] ?? 0);
@@ -92,6 +96,7 @@ if ($entity === 'user') {
             break;
     }
 } elseif ($entity === 'submission') {
+    // Submission membutuhkan UserModel dan ProblemModel untuk pilihan relasi di form
     $submissionModel = new SubmissionModel($pdo);
     $userModel = new UserModel($pdo);
     $problemModel = new ProblemModel($pdo);
@@ -133,6 +138,7 @@ if ($entity === 'user') {
             break;
     }
 } elseif ($entity === 'testcase') {
+    // Testcase membutuhkan ProblemModel untuk dropdown pilihan soal di form
     $testcaseModel = new TestcaseModel($pdo);
     $problemModel = new ProblemModel($pdo);
     $vm = new TestcaseViewModel($testcaseModel, $problemModel);
