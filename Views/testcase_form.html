@@ -1,0 +1,19 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="problem_id">Problem:</label>
+        <select id="problem_id" name="problem_id" required>
+            <option value="">Pilih Problem</option>
+            {{problem_options}}
+        </select>
+    </div>
+    <div>
+        <label for="input">Input:</label>
+        <textarea id="input" name="input" required>{{input}}</textarea>
+    </div>
+    <div>
+        <label for="expected_output">Expected Output:</label>
+        <textarea id="expected_output" name="expected_output" required>{{expected_output}}</textarea>
+    </div>
+    <button type="submit">Simpan</button>
+</form>

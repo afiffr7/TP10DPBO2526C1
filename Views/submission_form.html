@@ -1,0 +1,25 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="user_id">User:</label>
+        <select id="user_id" name="user_id" required>
+            <option value="">Pilih User</option>
+            {{user_options}}
+        </select>
+    </div>
+    <div>
+        <label for="problem_id">Problem:</label>
+        <select id="problem_id" name="problem_id" required>
+            <option value="">Pilih Problem</option>
+            {{problem_options}}
+        </select>
+    </div>
+    <div>
+        <label for="status">Status:</label>
+        <select id="status" name="status" required>
+            <option value="">Pilih Status</option>
+            {{status_options}}
+        </select>
+    </div>
+    <button type="submit">Simpan</button>
+</form>

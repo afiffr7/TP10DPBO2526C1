@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title}}</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+    <div class="bg-art" aria-hidden="true">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+        <svg class="bg-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <!-- clouds -->
+            <g fill="#ffffff" opacity="0.85">
+                <path d="M160 150c0-18 15-32 33-32 4-19 21-33 41-33 23 0 42 18 42 41 14 2 24 14 24 28 0 16-13 28-29 28H188c-16 0-28-14-28-32z"/>
+                <path d="M1130 190c0-15 12-27 27-27 4-16 18-28 35-28 19 0 35 15 35 34 12 2 21 12 21 24 0 13-11 24-25 24h-69c-13 0-24-12-24-27z"/>
+            </g>
+
+            <!-- playful sparkles -->
+            <g fill="#f59e0b" opacity="0.55">
+                <path d="M1050 95l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/>
+                <path d="M350 110l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+                <circle cx="1320" cy="340" r="7" fill="#3b82f6"/>
+                <circle cx="95" cy="420" r="8" fill="#10b981"/>
+            </g>
+
+            <!-- rolling hills -->
+            <path d="M0 780 Q 340 690 720 760 T 1440 735 L 1440 900 L 0 900 Z" fill="#d1fae5" opacity="0.8"/>
+            <path d="M0 820 Q 420 755 860 815 T 1440 790 L 1440 900 L 0 900 Z" fill="#a7f3d0" opacity="0.85"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <nav>
+            <span class="brand">Online Judge</span>
+            <div class="nav-links">
+                <a href="index.php?entity=user">Users</a>
+                <a href="index.php?entity=problem">Problems</a>
+                <a href="index.php?entity=submission">Submissions</a>
+                <a href="index.php?entity=testcase">Testcases</a>
+            </div>
+        </nav>
+
+        <main class="card">
+            {{content}}
+        </main>
+    </div>
+</body>
+
+</html>

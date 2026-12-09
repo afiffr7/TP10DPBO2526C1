@@ -1,0 +1,16 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="username">Username:</label>
+        <input id="username" type="text" name="username" value="{{username}}" required>
+    </div>
+    <div>
+        <label for="rating">Rating:</label>
+        <input id="rating" type="number" name="rating" value="{{rating}}" required>
+    </div>
+    <div>
+        <label for="problem_score">Problem Score:</label>
+        <input id="problem_score" type="number" name="problem_score" value="{{problem_score}}" min="0" required>
+    </div>
+    <button type="submit">Simpan</button>
+</form>

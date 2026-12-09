@@ -1,0 +1,19 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="title">Title:</label>
+        <input id="title" type="text" name="title" value="{{title}}" required>
+    </div>
+    <div>
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty" name="difficulty" required>
+            <option value="">Pilih Difficulty</option>
+            {{difficulty_options}}
+        </select>
+    </div>
+    <div>
+        <label for="score">Score:</label>
+        <input id="score" type="number" name="score" value="{{score}}" min="0" required>
+    </div>
+    <button type="submit">Simpan</button>
+</form>
